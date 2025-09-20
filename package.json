@@ -1,0 +1,34 @@
+﻿{
+    "name":  "noesis-interface",
+    "version":  "1.0.0",
+    "description":  "Technical skeleton for the **NOESIS Project â€” Ã‰LÃ‰A Oracle Interface**  \r (Node.js + WebSocket + StellarInterface).",
+    "main":  "server.js",
+    "scripts":  {
+                    "lint":  "eslint .",
+                    "dev":  "nodemon server.js",
+                    "format":  "prettier -w .",
+                    "start":  "node server.js"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/syntheos-bot/noesis-interface.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "bugs":  {
+                 "url":  "https://github.com/syntheos-bot/noesis-interface/issues"
+             },
+    "homepage":  "https://github.com/syntheos-bot/noesis-interface#readme",
+    "dependencies":  {
+                         "express":  "^5.1.0",
+                         "ws":  "^8.18.3"
+                     },
+    "devDependencies":  {
+                            "eslint":  "^9.36.0",
+                            "nodemon":  "^3.1.10",
+                            "prettier":  "^3.6.2"
+                        }
+}

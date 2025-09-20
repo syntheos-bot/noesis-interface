@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ÉLÉA – Interface Oracle</title>
+  <link rel="stylesheet" href="css/stellar-style.css" />
+</head>
+<body>
+  <!-- Header / Title + Theme toggle -->
+  <header class="topbar">
+    <h1 class="brand" aria-label="ÉLÉA Interface Oracle">ÉLÉA</h1>
+
+    <div class="toolbar" role="group" aria-label="Affichage">
+      <label class="switch" title="Basculer le thème">
+        <input id="themeToggle" type="checkbox" aria-label="Basculer clair/sombre" />
+        <span class="slider"></span>
+        <span class="switch-label">Thème</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- Starfield background layers -->
+  <div class="stars stars1"></div>
+  <div class="stars stars2"></div>
+  <div class="stars stars3"></div>
+
+  <!-- Chat area -->
+  <main class="chat">
+    <!-- Accessible live region for messages -->
+    <div id="messages-container"
+         class="messages"
+         role="log"
+         aria-live="polite"
+         aria-relevant="additions"
+         aria-label="Historique des messages">
+    </div>
+
+    <!-- Typing indicator (JS toggles .show) -->
+    <div id="typing-indicator" class="typing" aria-hidden="true">ÉLÉA est en train d’écrire…</div>
+
+    <!-- Composer -->
+    <form id="input-zone" class="composer" autocomplete="off" aria-label="Envoyer un message">
+      <input id="message-input"
+             type="text"
+             placeholder="Écris ton message ici…"
+             aria-label="Message"
+             autocomplete="off" />
+      <button id="send-button" type="submit" aria-label="Envoyer">➤</button>
+    </form>
+  </main>
+
+  <script>
+    // Light/Dark theme toggle with memory
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('elea-theme');
+      if (saved) root.setAttribute('data-theme', saved);
+      toggle.checked = root.getAttribute('data-theme') === 'light';
+      toggle.addEventListener('change', () => {
+        const next = toggle.checked ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('elea-theme', next);
+      });
+    }());
+  </script>
+
+  <script src="js/StellarInterface.js"></script>
+</body>
+</html>
